@@ -1,3 +1,4 @@
+using System.IO;
 using Microsoft.Win32;
 using System.Reflection;
 using System.Text.Json;
@@ -37,6 +38,15 @@ if (args[2] == "write")
 }
 else
 {
+    var core = Assembly.LoadFrom(Path.Combine(Path.GetDirectoryName(app.Location)!, "WindBar.Core.dll"));
+    var bar = core.GetType("WindBar.Core.BarTheme", true)!;
+    foreach (var variant in new[] { "Dark", "Oled" })
+    {
+        var brush = (System.Windows.Media.SolidColorBrush)Call(
+            "WindBar.App.MainWindow", "DarkTaskbarBrush", Enum.Parse(bar, variant))!;
+        if ((brush.Color == System.Windows.Media.Colors.Black) != (variant == "Oled"))
+            throw new Exception("Taskbar brush mismatch");
+    }
     using var key = Registry.CurrentUser.OpenSubKey(path);
     var shared = (bool)Call(reader, "ReadValue", key)!;
     if (shared != bool.Parse(args[3])) throw new Exception("Reader mismatch");
