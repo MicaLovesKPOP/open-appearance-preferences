@@ -27,3 +27,16 @@
 - `examples/windows/disable-true-black.reg`
 - `examples/windows/enable-true-black.reg`
 - `examples/windows/set-preference.ps1`
+
+- `tests/test_reader.py`
+- `tests/reader.cjs`
+- `examples/javascript/electron-example.d.ts`
+- `docs/support.md`
+- `docs/demo.html`
+- `tests/windows/Verify.csproj`
+- `tests/windows/Program.cs`
+- `tests/windows/pilots.ps1`
+- `.gitignore`
+- `tests/cases.json`
+- `.github/workflows/readers.yml`
+- `examples/csharp/PreferenceWatcher.cs`
