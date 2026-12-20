@@ -55,37 +55,14 @@ Boolean.
 
 Invalid values must be treated as missing.
 
-## Adoption levels
+## Resolution
 
-Applications may support this specification at either of two levels.
+1. Preserve accessibility-controlled palettes, forced colors and high contrast. Respect other accessibility preferences throughout.
+2. Resolve light or dark normally, including explicit mode and scheduling. A light result ignores this request.
+3. Preserve a specific palette, including an explicit Standard, custom theme or True black. Choosing dark mode alone still permits inheritance. Never overwrite saved choices to follow a shared default.
+4. If following, use the shared boolean. False or unavailable means normal app styling. A local Standard overrides shared true. Local True black can apply even without a shared request.
 
-### Level 1: Reader
-
-The application reads `PreferTrueBlackInDarkMode` and respects it when dark mode is active.
-
-Level 1 is the minimum useful implementation.
-
-### Level 2: Reader + Setter
-
-The application reads `PreferTrueBlackInDarkMode` and also provides a user-facing setting to enable or disable it.
-
-Level 2 support is optional.
-
-Apps without appearance settings, apps without settings UI, libraries, command-line tools, and sandboxed apps may support Level 1 without supporting Level 2.
-
-When an application provides Level 2 support, it should follow the user-facing UI guidance in this specification.
-
-## Priority order
-
-Applications should apply appearance preferences in this order:
-
-1. Accessibility and forced-color modes
-2. Explicit in-app user theme settings
-3. Operating-system light/dark mode
-4. `PreferTrueBlackInDarkMode`
-5. Application default styling
-
-This means `PreferTrueBlackInDarkMode` must never override accessibility modes, high-contrast modes, forced-color modes, or an explicit in-app setting.
+Readers support the convention by consuming the shared value and applying it when applicable. Local overrides and shared setters are independent optional capabilities. Local-only apps must describe their scope. No exact UI wording or separate control is required.
 
 ## Expected application behavior
 
@@ -104,153 +81,34 @@ If the application is using dark mode and `PreferTrueBlackInDarkMode` is enabled
 
 Applications may partially apply or ignore this preference where true black would harm readability, accessibility, brand requirements, content accuracy, or usability.
 
-## User-facing setting UI
+## Shared desktop bindings
 
-Applications that provide Level 2 support should use consistent wording so users see the same concept across different apps.
+Use one location for the current user. Avoid mirroring or combining sources. Treat unreadable or malformed data as absent. Writers must preserve unrelated values, avoid clobbering unknown schemas and report failures. No elevation, silent enablement, install-time writes or removal on uninstall. Only write on a deliberate shared action. Test visibility from an independent app before claiming shared support.
 
-Recommended setting label:
+### Windows desktop
 
-```text
-Prefer true black in dark mode
-```
+`HKCU\Software\OpenAppearance\Preferences` contains `PreferTrueBlackInDarkMode` as REG_DWORD 1 or 0. Only 1 enables it. New keys should include REG_DWORD SchemaVersion 1. Readers accept the preference without version metadata. No Windows JSON or environment fallback. Earlier draft users should deliberately reselect their preference if they used a fallback.
 
-Recommended helper text:
+Setters may broadcast the registered message `OpenAppearance.PreferencesChanged.v1` with zero parameters. Treat this as a refresh hint only. Never accept data or instructions from a message. Re-read on startup and preferably on activation or theme refresh. Watchers are optional.
 
-```text
-Use pure black or OLED-friendly surfaces when dark mode is on. Only supported apps will change.
-```
+### Linux and macOS desktop
 
-Longer helper text:
+Use UTF-8 JSON. Only literal true enables it. Ignore unknown fields. Write via safe replacement, preserving existing fields, and avoid competing writes. Do not repair malformed files without consent.
 
-```text
-Use pure black or OLED-friendly surfaces when dark mode is on. This does not force dark mode and only affects apps that support Open Appearance Preferences.
-```
-
-Recommended placement:
-
-```text
-Settings → Appearance
-```
-
-Recommended layout:
-
-```text
-[ ] Prefer true black in dark mode
-    Use pure black or OLED-friendly surfaces when dark mode is on. Only supported apps will change.
-```
-
-Applications should not silently enable this preference, change it during installation, or imply that unsupported apps will change.
-
-Applications should not require administrator rights to change this preference.
-
-If an app cannot safely write the global/platform preference, it may expose an app-local setting instead. App-local settings should use this label:
-
-```text
-Prefer true black in dark mode for this app
-```
-
-App-local settings should not be presented as system-wide preferences.
-
-## Windows registry binding
-
-Registry path:
-
-```text
-HKEY_CURRENT_USER\Software\OpenAppearance\Preferences
-```
-
-Values:
-
-| Name | Type | Meaning |
-|---|---|---|
-| `SchemaVersion` | `REG_DWORD` | Spec version. For this draft, `1`. |
-| `PreferTrueBlackInDarkMode` | `REG_DWORD` | `0` or missing = no special preference. `1` = prefer true-black surfaces in dark mode. |
-
-Example:
-
-```reg
-Windows Registry Editor Version 5.00
-
-[HKEY_CURRENT_USER\Software\OpenAppearance\Preferences]
-"SchemaVersion"=dword:00000001
-"PreferTrueBlackInDarkMode"=dword:00000001
-```
-
-Applications should read this from `HKEY_CURRENT_USER`, not `HKEY_LOCAL_MACHINE`, because this is a per-user preference.
-
-Applications may read the value at startup. Applications that already respond live to operating-system theme changes may also re-read the value when their theme is refreshed.
-
-Applications that provide Level 2 support on Windows may write this same per-user value.
-
-## JSON fallback binding
-
-For cross-platform applications or sandboxed environments, applications may also read a JSON file.
-
-Recommended locations:
-
-Windows:
-
-```text
-%APPDATA%\OpenAppearance\preferences.json
-```
-
-Linux:
-
-```text
-$XDG_CONFIG_HOME/openappearance/preferences.json
-```
-
-macOS:
-
-```text
-~/Library/Application Support/OpenAppearance/preferences.json
-```
-
-Example:
+- Linux uses `$XDG_CONFIG_HOME/openappearance/preferences.json`. Use `~/.config/openappearance/preferences.json` if the base is missing, empty or relative.
+- macOS uses `~/Library/Application Support/OpenAppearance/preferences.json`.
 
 ```json
-{
-  "schemaVersion": 1,
-  "preferTrueBlackInDarkMode": true
-}
+{"schemaVersion":1,"preferTrueBlackInDarkMode":true}
 ```
 
-If both the platform-native setting and JSON fallback exist, applications should prefer the platform-native setting.
+### Other environments
 
-## Environment variable binding
+A CLI can explicitly opt into a separate process binding `OPEN_APPEARANCE_PREFER_TRUE_BLACK_IN_DARK_MODE` (1 or true, 0 or false, case insensitive). Do not combine with desktop storage. A private sandbox copy, app group, website setting or environment variable does not establish desktop-wide support. See [platform guidance](docs/platform-notes.md).
 
-Command-line applications and developer tools may also support:
+## User interface
 
-```text
-OPEN_APPEARANCE_PREFER_TRUE_BLACK_IN_DARK_MODE
-```
-
-Values:
-
-| Value | Meaning |
-|---|---|
-| Missing | No special preference |
-| `0` | No special preference |
-| `1` | Prefer true-black surfaces in dark mode |
-| `false` | No special preference |
-| `true` | Prefer true-black surfaces in dark mode |
-
-The environment variable is useful for terminals, scripts, portable applications, and development tooling.
-
-## Suggested implementation logic
-
-```text
-if accessibility_forced_colors_enabled:
-    use_accessibility_theme()
-else if app_user_selected_theme:
-    use_app_selected_theme()
-else:
-    use_os_light_or_dark_theme()
-
-if app_is_using_dark_mode:
-    if PreferTrueBlackInDarkMode is enabled:
-        use_true_black_dark_variant_where_practical()
-```
+Recommended wording is “Prefer true black in compatible apps”. Name the scope and make reversal easy. Keep local-only controls clearly local. Existing product terminology, translations and equivalent controls are welcome. See [UI guidance](docs/user-facing-ui.md).
 
 ## Suggested color interpretation
 
@@ -281,92 +139,6 @@ Applications should treat this as a local appearance preference only.
 
 It must not override high-contrast mode, forced-color mode, reduced-motion preferences, reduced-transparency preferences, or other accessibility settings.
 
-## Recommended user-facing wording
-
-Use this label when exposing the global preference:
-
-```text
-Prefer true black in dark mode
-```
-
-Use this helper text:
-
-```text
-Use pure black or OLED-friendly surfaces when dark mode is on. Only supported apps will change.
-```
-
-If the setting only affects the current app, use this label instead:
-
-```text
-Prefer true black in dark mode for this app
-```
-
-Avoid:
-
-- "OLED mode"
-- "AMOLED mode"
-- "True dark"
-- "Force black theme"
-- "Battery saver theme"
-
-Reason:
-
-The preference is about the desired dark-mode appearance, not about detecting display hardware or forcing application behavior.
-
-## Adoption targets
-
-This preference is designed to be easy for the following to adopt:
-
-- Native Windows apps
-- Electron apps
-- Qt apps
-- Flutter desktop apps
-- .NET/WPF/WinUI apps
-- Python desktop apps
-- Java desktop apps
-- Terminal applications
-- Theme libraries
-- Design systems
-- Browser extensions
-- Cross-platform launchers and app frameworks
-
-## Platform support levels
-
-Normative:
-
-- The preference name.
-- The meaning of the preference.
-- The values.
-- The expected behavior.
-- The accessibility priority rules.
-- The user-facing wording for apps that expose the setting.
-
-Recommended:
-
-- Windows registry binding.
-- JSON fallback binding.
-- Environment variable binding.
-- User-facing UI layout and helper text.
-
-Informative:
-
-- macOS, Linux, Android, iOS, and web implementation guidance.
-
-## Future preferences
-
-This specification intentionally starts with one preference.
-
-Possible future preferences may include:
-
-- `PreferLowLuminanceInDarkMode`
-- `PreferReducedGlowInDarkMode`
-- `PreferDarkDocumentCanvas`
-- `PreferDimmedMediaChrome`
-
-These should not be added until there is proven developer and user demand.
-
 ## Versioning
 
-This draft defines schema version `1`.
-
-Applications should ignore unknown future values and unknown future preference names.
+Draft schema 1. Resolution, privacy, accessibility and data types above define interoperability. Platform-specific guidance outside this document is informative. Keep one shared boolean until adoption demonstrates a need for more.

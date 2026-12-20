@@ -69,19 +69,9 @@ True-black dark mode is not the same as high contrast.
 
 Accessibility modes such as forced colors and high contrast exist for readability and usability. `PreferTrueBlackInDarkMode` must not override those modes.
 
-## Why include JSON and environment variables?
+## Why one location per platform?
 
-The Windows registry binding is practical for native Windows apps.
-
-JSON and environment variables make the preference usable by:
-
-- cross-platform apps
-- portable apps
-- terminal tools
-- Electron/Tauri apps
-- Linux/macOS apps
-- developer tooling
-- sandboxed apps that cannot or should not read the registry
+One authoritative value keeps disabled preferences disabled. Use JSON on Linux and macOS, HKCU on Windows and a separate explicit process option for CLI use.
 
 ## Why start small?
 
