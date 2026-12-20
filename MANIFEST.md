@@ -38,3 +38,4 @@
 - `tests/windows/pilots.ps1`
 - `.gitignore`
 - `tests/cases.json`
+- `.github/workflows/readers.yml`
