@@ -1,33 +1,33 @@
+// CC0 · Open Appearance Preferences v1 · Windows desktop
 using System;
 using Microsoft.Win32;
 
-namespace OpenAppearance
+namespace OpenAppearance;
+
+internal static class OpenAppearancePreferences
 {
-    public static class OpenAppearancePreferences
+    internal const string Path = @"Software\OpenAppearance\Preferences";
+    internal const string Name = "PreferTrueBlackInDarkMode";
+
+    internal static bool Read()
     {
-        private const string RegistryPath = @"HKEY_CURRENT_USER\Software\OpenAppearance\Preferences";
-        private const string PreferTrueBlackValueName = "PreferTrueBlackInDarkMode";
-
-        public static bool PreferTrueBlackInDarkMode()
+        try
         {
-            object? value = Registry.GetValue(RegistryPath, PreferTrueBlackValueName, null);
-
-            if (value is int intValue)
-            {
-                return intValue == 1;
-            }
-
+            using var key = Registry.CurrentUser.OpenSubKey(Path);
+            return ReadValue(key);
+        }
+        catch (Exception ex) when (ex is System.IO.IOException or UnauthorizedAccessException
+                                   or System.Security.SecurityException)
+        {
             return false;
         }
-
-        public static bool ShouldUseTrueBlackDarkMode(bool appIsUsingDarkMode, bool accessibilityForcedColorsEnabled = false)
-        {
-            if (accessibilityForcedColorsEnabled)
-            {
-                return false;
-            }
-
-            return appIsUsingDarkMode && PreferTrueBlackInDarkMode();
-        }
     }
+
+    internal static bool ReadValue(RegistryKey? key) =>
+        key?.GetValue(Name, null, RegistryValueOptions.DoNotExpandEnvironmentNames) is int value
+        && value == 1;
+
+    // Pass the resolved mode, including any app mode setting.
+    internal static bool UseBlack(bool dark, bool protectedPalette, bool shared, bool? local = null) =>
+        dark && !protectedPalette && (local ?? shared);
 }
