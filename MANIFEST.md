@@ -39,3 +39,4 @@
 - `.gitignore`
 - `tests/cases.json`
 - `.github/workflows/readers.yml`
+- `examples/csharp/PreferenceWatcher.cs`

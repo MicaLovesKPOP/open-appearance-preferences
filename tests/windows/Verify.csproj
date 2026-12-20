@@ -7,7 +7,7 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
   <ItemGroup>
-    <Compile Include="../../examples/csharp/OpenAppearancePreferences.cs" />
+    <Compile Include="../../examples/csharp/*.cs" />
     <None Include="../cases.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

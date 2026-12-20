@@ -89,7 +89,7 @@ Use one location for the current user. Avoid mirroring or combining sources. Tre
 
 `HKCU\Software\OpenAppearance\Preferences` contains `PreferTrueBlackInDarkMode` as REG_DWORD 1 or 0. Only 1 enables it. New keys should include REG_DWORD SchemaVersion 1. Readers accept the preference without version metadata. No Windows JSON or environment fallback. Earlier draft users should deliberately reselect their preference if they used a fallback.
 
-Setters may broadcast the registered message `OpenAppearance.PreferencesChanged.v1` with zero parameters. Treat this as a refresh hint only. Never accept data or instructions from a message. Re-read on startup and preferably on activation or theme refresh. Watchers are optional.
+Read at startup and preferably on activation or theme refresh. Optional live monitoring can use RegNotifyChangeKeyValue. Subscribe before reading, handle creation and deletion, and re-read after notifications. A setter only needs to write the value. No message broadcast or resident helper is required.
 
 ### Linux and macOS desktop
 

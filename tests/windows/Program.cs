@@ -11,7 +11,45 @@ foreach (var row in cases.RootElement.EnumerateArray())
         row[3].Deserialize<bool?>()) != row[4].GetBoolean()) throw new Exception(row.ToString());
 }
 Console.WriteLine("C# palette cases passed");
-if (args.Length == 0) return;
+if (args.Length == 0)
+{
+    await VerifyWatcher();
+    Console.WriteLine("Creation, deletion and re-creation passed");
+    return;
+}
+
+static async Task VerifyWatcher()
+{
+    var parent = @"Software\OpenAppearanceTest-" + System.Guid.NewGuid();
+    var testPath = parent + @"\Shared";
+    using var updates = new SemaphoreSlim(0);
+    async Task Expect(bool expected)
+    {
+        using var timeout = new CancellationTokenSource(TimeSpan.FromSeconds(8));
+        while (true)
+        {
+            await updates.WaitAsync(timeout.Token);
+            using var key = Registry.CurrentUser.OpenSubKey(testPath);
+            if (Oap.ReadValue(key) == expected) return;
+        }
+    }
+
+    try
+    {
+        using var watcher = new OpenAppearance.PreferenceWatcher(() => updates.Release(), testPath);
+        await Expect(false);
+        if (Registry.CurrentUser.OpenSubKey(testPath) != null) throw new Exception("Reader created key");
+        for (int i = 0; i < 2; i++)
+        {
+            using (var key = Registry.CurrentUser.CreateSubKey(testPath))
+                key.SetValue(Oap.Name, 1, RegistryValueKind.DWord);
+            await Expect(true);
+            Registry.CurrentUser.DeleteSubKey(testPath);
+            await Expect(false);
+        }
+    }
+    finally { Registry.CurrentUser.DeleteSubKeyTree(parent, false); }
+}
 
 // Only use known pilot assemblies. Each invocation opens its own temporary test subkey.
 var id = Guid.Parse(args[0]);

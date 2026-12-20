@@ -13,6 +13,18 @@
 
 Local choices and a [shared control](docs/user-facing-ui.md) are optional. Read-only apps count. A local-only toggle is useful but cannot share a choice.
 
+## Optional Windows live refresh
+
+Copy [PreferenceWatcher.cs](examples/csharp/PreferenceWatcher.cs) alongside the C# reader. Keep one instance for the window lifetime. The callback runs on a worker thread after subscribing and again when data may have changed. Queue the normal refresh on the UI thread, then dispose the watcher when the window closes. Keep startup and activation reads for recovery.
+
+```csharp
+var queue = DispatcherQueue; // WinUI window
+var watcher = new OpenAppearance.PreferenceWatcher(() => queue.TryEnqueue(RefreshAppearance));
+Closed += (_, _) => watcher.Dispose();
+```
+
+For WPF use Dispatcher.InvokeAsync instead. RefreshAppearance must read the current preference and apply the resolved palette without writing it back. The watcher handles a missing key without creating it. Verification uses a disposable registry path.
+
 ## Verify
 
 From the repository root run `python tests/test_reader.py`, `node tests/reader.cjs` and on Windows `dotnet run --project tests/windows`. [Cases](tests/cases.json) are ordered as dark, protected palette, shared, local (null inherits), expected use of black. No personal preferences are changed.
