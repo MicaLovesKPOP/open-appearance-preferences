@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Open Appearance Preferences · Design review</title>
+<meta name="color-scheme" content="dark"><style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--mint:#a2ecd6;--line:#364047;--sub:#b1bdc6}
+body{margin:0;color:#f1f4f7;background:#13181e;font:15px/1.5 system-ui,sans-serif}
+main{width:min(1020px,93%);margin:32px auto 60px}
+header,.row,.toolbar,.apphead,.setting,.note,summary,.song{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header{margin-bottom:20px}
+.logo,.tag{font-weight:680;letter-spacing:.11em;font-size:12px;text-transform:uppercase;color:var(--mint);display:flex;align-items:center;gap:10px}
+.logo:before{content:"";width:22px;height:22px;border-radius:50%;border:2px solid;background:linear-gradient(90deg,currentColor 50%,#000 50%);transform:rotate(32deg)}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(29px,4.1vw,46px);letter-spacing:-.043em;font-weight:650;line-height:1.13}
+p{color:var(--sub)}
+.lead{margin:10px 0 24px;font-size:16px}
+button,select{font:inherit;font-weight:550;font-size:14px;cursor:pointer;background:#202830;border:1px solid #49545f;border-radius:9px;padding:9px 13px;color:inherit;min-height:42px}
+button:hover,select:hover{border-color:var(--mint)}
+:focus-visible{outline:3px solid #f6c063;outline-offset:3px}
+#reset{border:none;background:transparent;color:var(--sub);padding:4px}
+.toolbar{padding:14px 0;border-block:1px solid var(--line);margin-bottom:20px;flex-wrap:wrap}
+.group{display:flex;gap:4px;border-radius:10px;background:#090e13;padding:4px}
+.group button{background:transparent;border:none;color:#b9c5cf;min-height:36px;padding:6px 16px}
+.group [aria-pressed=true]{color:white;background:#37434f}
+strong{font-weight:625}
+#shared{color:var(--mint)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+article{border-radius:18px;background:#1a2129;border:1px solid var(--line);overflow:hidden}
+.app{padding:20px 23px 24px;min-height:225px;--panel:#303038;--muted:#c0c0cd;--accent:#c0b9fc;background:#24242b;color:#f4f3fc}
+.app[data-tone=black]{background:#000;--panel:#17171b}
+.app[data-tone=light]{background:#fafbff;--panel:#eaeef6;--accent:#5541a8;--muted:#535865;color:#141420}
+.app[data-tone=contrast]{background:#071050;color:#fff;--panel:#071050;--accent:#ffef66;--muted:#fff;outline:2px solid white;outline-offset:-3px}
+.app[data-tone=contrast] .song{border:1px solid white}
+.apphead{margin-bottom:23px}
+h2{display:flex;align-items:center;gap:9px;font-size:17px}
+svg{color:var(--accent)}
+.state{font-weight:600;color:var(--muted);font-size:13px}
+h3{font-size:22px;letter-spacing:-.03em}
+.song{justify-content:flex-start;background:var(--panel);margin-top:12px;padding:11px;border-radius:11px}
+.art{width:53px;height:53px;border-radius:6px;background:radial-gradient(circle at 54% 40%,#ffe39e 0 19%,transparent 20%),linear-gradient(151deg,transparent 55%,#332c72 56% 68%,#180f42 69%),linear-gradient(23deg,#f56964 30%,#ee9d73 48%,#5943b1)}
+.small,.app p,.note,details,footer{font-size:13px}
+.app p,.small{color:var(--muted)}
+.wave{margin-left:auto;max-width:22%}
+.page p{font-size:15px;line-height:1.7;margin-top:8px;max-width:42ch}
+.controls{padding:6px 20px 16px}
+.setting{font-size:14px;min-height:58px;padding:6px 0;border-bottom:1px solid var(--line)}
+.setting select{width:54%;max-width:226px}
+.reason{padding-top:12px;min-height:54px;font-size:14px;color:#c5d0da}
+.send{background:var(--mint);color:#082e28;padding:11px 16px;font-weight:650;margin-top:10px;border:none;width:100%}
+.send:hover{background:#c2f9e9}
+.hint{margin-top:9px;font-size:13px}
+aside{padding:12px 0 0;margin-top:10px;border-top:1px solid var(--line)}
+aside strong{font-size:14px}
+.note{justify-content:flex-start;color:var(--sub);margin:17px 0 20px;align-items:baseline}
+.note b{color:var(--mint);white-space:nowrap}
+details{border-block:1px solid var(--line);font-size:15px;padding:14px 0}
+summary{cursor:pointer;font-weight:600}
+summary:after{content:"+";font-size:19px}
+details[open] summary:after{content:"−"}
+li{margin:8px 0;color:#cfdae3}
+footer{padding-top:18px;color:var(--sub)}
+@media(max-width:740px){main{margin-top:16px}.grid{grid-template-columns:minmax(0,1fr)}.logo{font-size:10px}.app{min-height:0;padding:16px}.apphead{margin-bottom:14px}.controls{padding:6px 14px 14px}.toolbar{gap:9px}.group{flex:1;min-width:0}.group button{font-size:13px}.toolbar>.row{flex-wrap:wrap}.group button{flex:1;padding:6px 6px}.reason{min-height:0}.toolbar>.row{width:100%;font-size:14px}.note{display:block}.note b{margin-right:5px}.setting select{padding-inline:6px;max-width:190px}.lead{font-size:15px}.page p{font-size:14px}}
+@media(forced-colors:active){button[aria-pressed=true]{outline:2px solid Highlight}button{border:1px solid ButtonText}}
+</style>
+<main>
+<header><div class="logo">Open Appearance Preferences</div><button id="reset">Reset demo</button></header>
+<h1>True black across apps</h1>
+<p class="lead">Turn on true black for compatible apps in Soundroom, then switch the system to Light. Both apps are simulated.</p>
+<div class="toolbar">
+<div class="row"><strong>System</strong><div class="group" role="group" aria-label="Simulated system appearance">
+<button data-system="light">Light</button><button data-system="dark">Dark</button><button data-system="contrast">High contrast</button>
+</div></div>
+<div>Shared preference &nbsp;<strong id="shared"></strong></div>
+</div>
+<div class="grid">
+<article>
+<div class="app">
+<div class="apphead"><h2><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M3 10v4m5-9v14m5-17v20m5-15v10m4-7v4"/></svg>Soundroom</h2><span class="state"></span></div>
+<h3>Evening rotation</h3>
+<div class="song"><div class="art"></div><div><strong>After Sunset</strong><div class="small">North Pier &nbsp; · &nbsp; 3:46</div></div>
+<svg class="wave" width="79" height="36" viewBox="0 0 79 36" stroke="currentColor" stroke-linecap="round" stroke-width="3" aria-hidden="true"><path d="M3 15v6m6-11v16m6-21v26m6-19v12m6-14v16m6-23v30m6-20v10m6-14v18m6-21v24m6-17v10m6-8v6m6-12v18m6-14v10"/></svg>
+</div>
+</div>
+<div class="controls"><div class="opts"></div>
+<button class="send" id="share"></button>
+<p class="hint" id="scope"></p></div>
+</article>
+<article>
+<div class="app page">
+<div class="apphead"><h2><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M9 3v18m4-12h3m-3 4h3"/></svg>Notebook</h2><span class="state"></span></div>
+<h3>A walk by the water</h3><p>We reached the quay just as the last ferry pulled away. For a moment the river was almost still.</p>
+</div>
+<div class="controls"><div class="opts"></div>
+<aside><strong>Try an exception</strong><p class="hint">Choose Standard in Notebook to keep its grey background at night. Select Follow shared to let it follow the other apps again.</p></aside>
+</div>
+</article>
+</div>
+<div class="note" role="status"><b>What changed?</b><span id="event"></span></div>
+<details><summary>What would count as a successful pilot?</summary>
+<ol>
+<li>Two independently built apps read the same preference. Only one needs a shared control.</li>
+<li>Users can predict which apps will change before they press the button, and can undo the change in the same place.</li>
+<li>Automatic light mode stays light. An app explicitly set to dark can still inherit true black. High contrast takes priority.</li>
+<li>Local choices survive shared changes. Turning sharing off restores each following app’s normal appearance. No app needs a background service.</li>
+<li>Test the shipping packages under a normal user account. Confirm a change in one process is visible to the other, including after both restart.</li>
+</ol></details>
+<footer>Design review · All changes stay in this page and reset on reload. The two apps share simulated state in memory. This demo does not access your device settings.</footer>
+</main>
+<script>
+const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];
+let system,shared;
+const names=['Soundroom','Notebook'];
+all('.opts').forEach((el,i)=>{
+ el.innerHTML='<label class="setting">Theme<select class="mode" aria-label="'+names[i]+' theme"><option value="auto">Follow system</option><option value="light">Light</option><option value="dark">Dark</option></select></label><label class="setting">Dark appearance<select class="variant" aria-label="'+names[i]+' dark appearance"><option value="auto">Follow shared</option><option value="standard">Standard</option><option value="black">True black</option></select></label><p class="reason"></p>';
+ el.onchange=()=>render(names[i]+' changed its local settings. The shared preference stayed the same.');
+});
+const mode=all('.mode'),variant=all('.variant');
+function decide(sys,m,v,pref){
+ if(sys==='contrast')return ['contrast','High contrast takes priority. Your theme choices are saved for later.'];
+ if((m==='auto'?sys:m)==='light')return ['light','Light mode is active. The saved dark appearance will apply when dark mode starts.'];
+ if(v==='black')return ['black','This app has its own preference for true black in dark mode.'];
+ if(v==='standard')return ['standard','This app keeps its standard dark palette in dark mode.'];
+ return pref?['black','This app follows the shared preference for true black.']:['standard','No shared preference. This app uses its usual dark palette.'];
+}
+function render(message){
+ all('[data-system]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.system===system)));
+ $('#shared').textContent=shared?'True black':'None';
+ all('.app').forEach((el,i)=>{
+  const [tone,why]=decide(system,mode[i].value,variant[i].value,shared);
+  el.dataset.tone=tone;
+  el.querySelector('.state').textContent={contrast:'High contrast',light:'Light',black:'True black',standard:'Standard dark'}[tone];
+  all('.reason')[i].textContent=why;
+ });
+ $('#share').textContent=shared?'Clear shared preference':'Prefer true black in compatible apps';
+ $('#scope').textContent=shared?'Following apps will return to their usual dark palette. Local choices stay in place.':'Only compatible apps set to Follow shared will change in dark mode. Local choices stay in place.';
+ $('#event').textContent=message+' Soundroom shows '+all('.state')[0].textContent.toLowerCase()+' and Notebook shows '+all('.state')[1].textContent.toLowerCase()+'.';
+}
+all('[data-system]').forEach(b=>b.onclick=()=>{system=b.dataset.system;render('The system appearance changed. Your preferences stayed the same.')});
+$('#share').onclick=()=>{
+ shared=!shared;
+
+ render(shared?'True black is now the shared preference.':'The shared preference was cleared.');
+};
+function reset(){system='dark';shared=false;all('select').forEach(s=>s.value='auto');render('Both apps start with their usual palettes.')}
+$('#reset').onclick=reset;reset();
+</script>
+</html>

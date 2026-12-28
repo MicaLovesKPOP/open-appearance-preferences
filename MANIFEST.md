@@ -2,6 +2,8 @@
 
 - `.github/ISSUE_TEMPLATE/adoption-report.md`
 - `.github/ISSUE_TEMPLATE/proposal.md`
+- `.github/workflows/readers.yml`
+- `.gitignore`
 - `ADOPTION.md`
 - `CONTRIBUTING.md`
 - `LICENSE`
@@ -9,21 +11,34 @@
 - `RATIONALE.md`
 - `README.md`
 - `SPEC.md`
+- `docs/demo.html`
 - `docs/for-users.md`
 - `docs/future-preferences.md`
 - `docs/launch-posts.md`
 - `docs/naming.md`
 - `docs/platform-notes.md`
 - `docs/request-app-support.md`
+- `docs/rulebook.md`
+- `docs/support.md`
 - `docs/user-facing-ui.md`
 - `examples/csharp/OpenAppearancePreferences.cs`
+- `examples/csharp/PreferenceWatcher.cs`
 - `examples/css/future-web-idea.css`
+- `examples/javascript/electron-example.d.ts`
 - `examples/javascript/electron-example.js`
 - `examples/json/preferences.example.json`
 - `examples/python/open_appearance.py`
-- `examples/windows/Disable True Black Dark Mode Preference.reg`
-- `examples/windows/Enable True Black Dark Mode Preference.reg`
+- `examples/windows/Disable True Black Dark Mode Preference.reg.txt`
+- `examples/windows/Enable True Black Dark Mode Preference.reg.txt`
 - `examples/windows/check-preference.ps1`
-- `examples/windows/disable-true-black.reg`
-- `examples/windows/enable-true-black.reg`
+- `examples/windows/disable-true-black.reg.txt`
+- `examples/windows/enable-true-black.reg.txt`
 - `examples/windows/set-preference.ps1`
+- `examples/windows/write-preference.ps1`
+- `tests/cases.json`
+- `tests/reader.cjs`
+- `tests/test_reader.py`
+- `tests/windows/Program.cs`
+- `tests/windows/Verify.csproj`
+- `tests/windows/pilots.ps1`
+- `tests/windows/write-preference.test.ps1`

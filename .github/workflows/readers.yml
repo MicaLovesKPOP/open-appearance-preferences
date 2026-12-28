@@ -1,0 +1,26 @@
+name: Check preference readers
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  readers:
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: python tests/test_reader.py
+      - run: node tests/reader.cjs
+      - uses: actions/setup-dotnet@v4
+        if: runner.os == 'Windows'
+        with:
+          dotnet-version: '8.0.x'
+      - if: runner.os == 'Windows'
+        run: dotnet run --project tests/windows -c Release

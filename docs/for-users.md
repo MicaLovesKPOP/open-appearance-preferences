@@ -1,131 +1,17 @@
-# For users
+# Prefer black backgrounds at night
 
-Open Appearance Preferences lets you express a simple preference:
+[Check support](support.md) first. Download [the demo](demo.html) and open it in a browser to experiment without changing any settings.
 
-> When an app is already using dark mode, I prefer true-black or OLED-friendly dark surfaces where practical.
+## Windows pilots
 
-## What this does
+Preview the effect in the demo first. In a development build of Audio Limits, open **Settings → Appearance**, note your original choice and try **True black** or **Standard** under **Dark appearance**. Restore that choice when finished. Local choices override the shared request for this app.
 
-This creates a local preference on your system that apps may read.
+Leave the account-wide switch alone in earlier pilots. They may change settings written by a newer app. If a compatible writer reports an unsupported version, keep the current settings and use a local choice. Turning off a supported shared preference writes zero. It does not restore an absent value.
 
-On Windows, the preference is stored here:
+## Windows examples
 
-```text
-HKEY_CURRENT_USER\Software\OpenAppearance\Preferences
-```
+The earlier registry imports could overwrite a newer schema. Their text is retained for reference only. Developers can [review the guarded writer and verification steps](../ADOPTION.md#windows-writers). A setting alone cannot add support to an app.
 
-With this value:
+## Linux and macOS
 
-```text
-PreferTrueBlackInDarkMode = 1
-```
-
-This means:
-
-> If an app is already using dark mode, prefer true-black / OLED-friendly dark surfaces.
-
-## What this does not do
-
-This does not force Windows into dark mode.
-
-This does not change how Windows dark mode works.
-
-This does not automatically change every app.
-
-Apps need to support this preference before they will react to it.
-
-## Enable on Windows
-
-Download or open:
-
-```text
-examples/windows/Enable True Black Dark Mode Preference.reg
-```
-
-Then double-click it and accept the Windows registry prompt.
-
-This only applies to your own Windows user account.
-
-Admin rights are not required.
-
-## Disable on Windows
-
-Download or open:
-
-```text
-examples/windows/Disable True Black Dark Mode Preference.reg
-```
-
-Then double-click it and accept the Windows registry prompt.
-
-## Check whether it is enabled
-
-Run this in PowerShell:
-
-```powershell
-Get-ItemProperty -Path "HKCU:\Software\OpenAppearance\Preferences"
-```
-
-If enabled, you should see:
-
-```text
-PreferTrueBlackInDarkMode : 1
-```
-
-You can also run:
-
-```powershell
-.\examples\windows\check-preference.ps1
-```
-
-## Enable inside a supporting app
-
-Apps that support Open Appearance Preferences may also let you enable or disable the same preference from inside the app.
-
-Recommended location:
-
-```text
-Settings → Appearance
-```
-
-Recommended label:
-
-```text
-Prefer true black in dark mode
-```
-
-Recommended helper text:
-
-```text
-Use pure black or OLED-friendly surfaces when dark mode is on. Only supported apps will change.
-```
-
-If a setting says this, it should control the same `PreferTrueBlackInDarkMode` preference.
-
-Some sandboxed apps may only be able to change their own local setting. In that case, the app should say:
-
-```text
-Prefer true black in dark mode for this app
-```
-
-## Will this affect my apps?
-
-Only if the app supports Open Appearance Preferences.
-
-If an app does not support it yet, nothing will change.
-
-## Supported apps
-
-No known apps yet.
-
-If your app supports this preference, please open an adoption report.
-
-## Is this safe?
-
-This is a small per-user appearance preference.
-
-It does not install software.
-It does not run in the background.
-It does not require admin rights.
-It does not change Windows dark mode.
-It can be disabled again at any time.
+Use a compatible setter or follow [the JSON instructions](../SPEC.md). Preserve other entries in an existing file. Set the boolean to false to undo. Sandboxed apps may see only their own settings.

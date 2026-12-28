@@ -3,18 +3,12 @@ param(
     [bool]$Enabled
 )
 
-$Path = "HKCU:\Software\OpenAppearance\Preferences"
-
-if (-not (Test-Path $Path)) {
-    New-Item -Path $Path -Force | Out-Null
+$ErrorActionPreference = 'Stop'
+. (Join-Path $PSScriptRoot 'write-preference.ps1')
+$key = [Microsoft.Win32.Registry]::CurrentUser.CreateSubKey('Software\OpenAppearance\Preferences')
+try {
+    Set-OpenAppearanceValue -Key $key -Enabled $Enabled
+} finally {
+    if ($null -ne $key) { $key.Dispose() }
 }
-
-New-ItemProperty -Path $Path -Name "SchemaVersion" -Value 1 -PropertyType DWord -Force | Out-Null
-New-ItemProperty -Path $Path -Name "PreferTrueBlackInDarkMode" -Value ([int]$Enabled) -PropertyType DWord -Force | Out-Null
-
-if ($Enabled) {
-    Write-Output "PreferTrueBlackInDarkMode enabled."
-}
-else {
-    Write-Output "PreferTrueBlackInDarkMode disabled."
-}
+Write-Output "PreferTrueBlackInDarkMode = $Enabled"
