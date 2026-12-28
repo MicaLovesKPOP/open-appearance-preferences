@@ -29,6 +29,8 @@ For WPF use Dispatcher.InvokeAsync instead. RefreshAppearance must read the curr
 
 From the repository root run `python tests/test_reader.py`, `node tests/reader.cjs` and on Windows `dotnet run --project tests/windows`. [Cases](tests/cases.json) are ordered as dark, protected palette, shared, local (null inherits), expected use of black. No personal preferences are changed.
 
+The reader checks above run without either application. The following cross-app check is optional and requires access to both development builds.
+
 For the two Windows pilots build Release x64 Audio Limits and Release WindBar. Pass trusted absolute paths to AudioLimits.App.dll and WindBar.App.dll with their build outputs intact.
 
 ```powershell
@@ -36,3 +38,11 @@ For the two Windows pilots build Release x64 Audio Limits and Release WindBar. P
 ```
 
 The test uses separate processes and a disposable HKCU subkey. It verifies compiled readers, writer and palette decisions. Test real startup, activation, contrast, focus, delayed notifications, packaged storage visibility and restoration separately before claiming release support.
+
+## Windows writers
+
+Keep [the example setter](examples/windows/set-preference.ps1) and [its helper](examples/windows/write-preference.ps1) together. The setter changes the current account. Use only a deliberate user action. The four former registry imports are now reference text because importing them could reset a newer schema.
+
+For a missing version, initialize DWORD 1 when saving. Preserve DWORD 1 when present. Reject every other type and value before changing the preference. Keep unrelated values and surface errors. This check assumes a single writer during the operation.
+
+Run `powershell -NoProfile -File tests/windows/write-preference.test.ps1` for the [in-memory writer cases](tests/windows/write-preference.test.ps1). They cover both directions with absent, supported and unsupported versions. Verify Windows permissions, actual persistence and independent reader behavior separately in an isolated test account.

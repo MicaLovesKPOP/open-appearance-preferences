@@ -4,13 +4,13 @@
 
 ## Windows pilots
 
-In Audio Limits open Settings → Appearance. Leave Dark appearance on Follow shared preference and turn on Prefer true black in compatible apps. Choose Auto in WindBar and turn off backgroundless surfaces. Both should use black in Windows app dark mode. Try switching Windows back to light. Explicit local choices stay in place.
+Preview the effect in the demo first. In a development build of Audio Limits, open **Settings → Appearance**, note your original choice and try **True black** or **Standard** under **Dark appearance**. Restore that choice when finished. Local choices override the shared request for this app.
 
-Turn the same switch off to withdraw the shared request. If one app still looks black, check its own theme. Some apps need to restart.
+Leave the account-wide switch alone in earlier pilots. They may change settings written by a newer app. If a compatible writer reports an unsupported version, keep the current settings and use a local choice. Turning off a supported shared preference writes zero. It does not restore an absent value.
 
-### Advanced Windows setup
+## Windows examples
 
-Review and download the [enable](../examples/windows/enable-true-black.reg) or [disable](../examples/windows/disable-true-black.reg) file, then open it to import the preference for your Windows account. These files only set the request. They do not install support.
+The earlier registry imports could overwrite a newer schema. Their text is retained for reference only. Developers can [review the guarded writer and verification steps](../ADOPTION.md#windows-writers). A setting alone cannot add support to an app.
 
 ## Linux and macOS
 

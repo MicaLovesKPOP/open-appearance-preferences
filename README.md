@@ -10,7 +10,7 @@ Download the demo using GitHub’s download button and open it locally. Try swit
 
 ## For users
 
-In a supporting app look under **Settings → Appearance → Prefer true black in compatible apps**. Turning it off removes the shared request. Pick a specific look inside an app to make an exception. Only apps with shared support participate. The Windows pilots are development builds.
+In a supporting app look under **Settings → Appearance → Prefer true black in compatible apps**. Turning it off writes a disabled value. Use the demo for testing until you have a [version-aware writer](ADOPTION.md#windows-writers). Pick a specific look inside an app to make an exception. Only apps with shared support participate. The Windows pilots are development builds.
 
 ## For developers
 
@@ -25,4 +25,4 @@ else: keep the app default
 
 Copy a reader for [Windows C#](examples/csharp/OpenAppearancePreferences.cs), [Python](examples/python/open_appearance.py) or [Electron with TypeScript declarations](examples/javascript/electron-example.js). No registration, account, daemon or mandatory dependency. Read-only integration counts.
 
-[Design rationale](RATIONALE.md) · [Platform notes](docs/platform-notes.md) · [UI examples](docs/user-facing-ui.md) · [Contributing](CONTRIBUTING.md) · [CC0](LICENSE)
+[Design rationale](RATIONALE.md) · [Platform notes](docs/platform-notes.md) · [UI examples](docs/user-facing-ui.md) · [Review and evidence](docs/rulebook.md) · [Contributing](CONTRIBUTING.md) · [CC0](LICENSE)
